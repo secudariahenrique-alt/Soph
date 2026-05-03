@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartinha</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">    
+    <style>
+        /* Estilos gerais para o corpo da página */
+        body {
+            margin: 0;
+            /* Cor de fundo da página */
+            background-color: rgb(83, 33, 4); 
+            /* Fonte principal do texto, mudada pelo link do Google Fonts */
+            font-family: "Poppins", sans-serif;
+            font-weight: 300;
+            font-style: normal;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Garante que o conteúdo fique centralizado na tela toda */
+            min-height: 100vh;
+        }
+
+        /* Estilos para o container principal */
+        .container {
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        /* Estilos para o envelope */
+        .envelope {
+            /* Tamanho da largura e altura do envelope */
+            width: 340px;
+            height: 210px;
+            /* Cor de fundo do envelope fechado */
+            background-color: #e6cfa7; 
+            /* Estilo da borda */
+            border: 2px solid #a88264; 
+            /* Efeito de sombra */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+            /* Muda o cursor para uma mãozinha ao passar por cima */
+            cursor: pointer;
+            overflow: hidden;
+            /* Velocidade da transição de abertura (ex: 0.5s = meio segundo) */
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Estilos para a aba do envelope */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Cor de fundo da aba, usando um gradiente */
+            background: linear-gradient(to bottom right, #e6c5a0, #d4a076);
+            /* Cria o formato de triângulo */
+            clip-path: polygon(0 0,50% 50%, 100% 0, 100% 100%, 0 100%);
+            transform-origin: top;
+            transform: rotateX(0deg);
+            /* Velocidade da animação da aba ao abrir */
+            transition: transform 0.5s ease-in-out; 
+        }
+
+        /* Estilos para a carta */
+        .carta {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            /* Altura da carta. Aumente para mais espaço de texto. */
+            height: 210px;
+            padding: 20px;
+            /* Cor de fundo da carta */
+            background-color: #fff8e8;
+            /* Estilo da borda da carta */
+            border: 1px solid #a88264; 
+            box-sizing: border-box;
+            /* Velocidade da animação da carta ao subir */
+            transition: transform 0.5s ease-in-out;
+            transform: translateY(0%);
+            z-index: 10;
+            /* Cria a barra de rolagem vertical apenas se o texto for maior que o espaço */
+            overflow-y: auto; 
+        }
+
+        .carta h2 {
+            margin-top: 0;
+            /* Cor do título da carta */
+            color: #724d36;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .carta p {
+            /* Tamanho da fonte e cor do texto da carta */
+            font-size: 14px;
+            color: #4b3832;
+            text-align: justify;
+        }
+
+        /* Animação: quando a classe 'aberto' é adicionada ao envelope */
+        .envelope.aberto .flap {
+            /* Gira a aba para abrir. Não mude este valor. */
+            transform: rotateX(180deg);
+        }
+        
+        .envelope.aberto .carta {
+            /* Move a carta para cima. Não mude este valor. */
+            transform: translateY(-100%);
+        }
+
+        ::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+ 
+::-webkit-scrollbar-thumb {
+  background: #01040a; 
+  border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: trasparent; 
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="envelope" onclick="abrirEnvelope()">
+        <div class="flap"></div>
+        <div class="carta">
+            <p>Oie, tudo bem? Espero que sim…
+                <br><br>
+               É… E de repente acordei pensando em você… em nós…<br><br>
+Hoje bateu saudade… e o silêncio ao meu redor dói.
+<br>
+<br>
+Queria te ver, falar com você, ouvir sua voz, ver seu sorriso, andar de mãos dadas… até aquele seu perfume doce me veio na memória.
+<br>
+<br>
+Minha vontade é escrever e falar muito mais, mas sei que não adianta… queria ao menos que essas palavras chegassem até você.
+<br>
+<br>
+Senti falta do seu abraço, da sua presença… dos seus olhos… ahhh, que olhos lindos… difícil descrever a sensação…
+<br>
+<br>
+Sempre dizia como era olhar pra eles e não conseguir descrever o quanto eu estava apaixonado…
+<br>
+<br>
+Às vezes fico em silêncio, mas não é porque esqueci de você… muito pelo contrário… diz aquilo que as palavras não alcançam…
+<br>
+<br>
+É doloroso agir como se eu não sentisse falta de falar com você todos os dias…
+como se fosse simples seguir sem a sua presença.
+<br>
+<br>
+Queria, ao menos, que essas palavras te encontrassem em algum lugar do tempo…
+<br>
+<br>
+E às vezes me pego pensando…<br>
+se aquela curtida nos stories é sua… e,<br>
+entre poucas visualizações, você ainda é uma delas…<br><br>
+Se ainda existe um pedaço de mim aí…<br>
+mas acho que você nem vê mais…<br>
+ou não queira se machucar…<br>
+eu não sei…
+<br>
+<br>
+O carinho…<br>
+o cafuné…<br>
+o cuidado…<br>
+a sensação de ser amado…<br>
+a companhia…
+<br>
+<br>
+O que mais me deixou feliz foi uma sacola de chocolates… foi o único presente que recebi de alguém durante um bom tempo… ali voltei pra casa com um sorriso enorme, de orelha a orelha…
+<br>
+<br>
+As histórias sobre o motorista do ônibus, fofocas do serviço, ciúmes…
+e eu nem sabia o que era ciúmes, até sentir a ausência, o aperto no peito, a dúvida, a confusão…
+<br>
+<br>
+Ficava quieto, com medo de dar tudo errado… e era uma das minhas inseguranças… talvez um dos meus silêncios mais barulhentos…
+<br>
+<br>
+Músicas e clipes favoritos do Justin…<br>
+seu filme preferido… detalhes simples que hoje carregam um peso enorme.
+<br>
+<br>
+Sinto falta da minha “boca de sacola” diária… sinto falta de ter alguém pra contar como foi meu dia.
+<br>
+<br>
+Sinto falta das coisas simples… sinto falta dos seus elogios… os primeiros que recebi… os únicos… os que ficaram salvos no chat…
+<br>
+<br>
+Chorei… fiquei mal… não sabia o que fazer… não pensava direito… fui acolhido por um casal de amigos… mas existem ausências que não se preenchem…
+<br>
+<br>
+Queria entender… ajudar… compreender… pedir perdão… segurar sua mão e dizer que tudo ficaria bem.
+<br>
+<br>
+Dias de reflexão… carência… noites tensas…
+<br>
+<br>
+Penso em escrever uma carta… se mando agora, depois ou nunca…
+<br>
+<br>
+Se você vai ler… se vai sentir… se tudo se perde no silêncio ou se vai mostrar pras suas amigas me humilhando… eu não sei…
+<br>
+<br>
+Escrever isso me deixa esperançoso?<br>
+Feliz?<br>
+Triste?<br>
+Ou só mais consciente do vazio?
+<br>
+<br>
+Eu não sei.
+<br>
+<br>
+Voltei a correr forte… malhar pesado… tentar conhecer alguém… igual? semelhante?<br>
+idêntica?<br>
+Difícil… talvez impossível.
+<br>
+<br>
+As pessoas dizem que não são as pessoas certas…<br>
+mas quem são?<br>
+isso existe?<br>
+acho que são lendas, histórias…
+<br>
+<br>
+Pessoas certas são aquelas que eu escolho pra dar bom dia e boa noite…<br>
+que me trazem paz…<br>
+que fazem meu dia ser melhor…<br>
+mesmo longe, você está ali… presente.
+<br>
+<br>
+Sou a paixão de alguém?<br>
+Isso realmente existe?<br>
+Eu não sei…
+<br>
+<br>
+Queria te ajudar…<br>
+curar seus pensamentos…<br>
+te ver novamente…<br>
+te beijar devagar…<br>
+ter novamente o carinho…<br>
+faria de tudo pra te ver feliz…
+<br>
+<br>
+Você se foi… mas eu nunca parei de te amar.
+<br>
+<br>
+E, por um tempo, foram os melhores momentos da minha vida… em meio a anos de desânimo, você trouxe esperança, autoestima… vontade de viver novamente…
+<br>
+<br>
+E esses pensamentos… esses sentimentos… são frutos de quê?<br>
+Saudade?<br>
+Carência?<br>
+Amor?<br>
+Tudo isso misturado?
+<br>
+<br>
+Eu não sei.
+<br>
+<br>
+Às vezes penso… e penso muito…<br>
+onde foi que tudo isso começou…
+<br>
+<br>
+Fui eu?<br>
+Foi a distância?<br>
+Minhas amizades?<br>
+Por que tudo que tento parece dar errado?<br>
+Devo perder a esperança?<br>
+Insistir?<br>
+Dizer adeus… ou apenas um até logo?
+<br>
+<br>
+Eu não sei o que fazer.
+<br>
+<br>
+Será que você tem outra pessoa?<br>
+Será que ela foi melhor que eu?<br>
+O que mudou?<br>
+Eu era tudo aquilo que você dizia?<br>
+Você sente saudade… de verdade?
+<br>
+<br>
+As conversas foram diminuindo…<br>
+as respostas estranhas… a gente também foi se afastando.
+<br>
+<br>
+Eu tentava entender…<br>
+“tudo bem, ela está no serviço…”<br>
+“agora deve estar no ônibus…”<br>
+“talvez atrasada pra faculdade…”<br>
+“chegou em casa cansada…”<br>
+eu só estava tentando preencher o silêncio com justificativas.
+<br>
+<br>
+A intensidade foi se apagando…<br>
+e eu ainda esperava o som da notificação…<br>
+aquele som que, entre todos, eu sabia que era você…
+<br>
+<br>
+Eu parava tudo depois das 15h<br>
+só pra falar com você… com a deusa da contabilidade… eu imaginava a gente até sonegando impostos no futuro kkk…
+<br>
+<br>
+E agora… eu não sei o que fazer.
+<br>
+<br>
+Temos uma nova chance?<br>
+Você voltaria?
+<br>
+<br>
+Mas você disse que o amor não é tudo…<br>
+e isso… me desmontou.<br>
+O “quase” algo que não sai da cabeça…
+<br>
+<br>
+Dias, semanas e um mês se passaram…<br>
+e eu ainda penso no que escrever…<br>
+quando lembro, faço uma leve anotação.
+<br>
+<br>
+Vejo nossas conversas antigas…<br>
+e isso traz uma felicidade sem igual…
+<br>
+<br>
+E às vezes me pergunto…<br>
+se eu já saí da sua cabeça…<br>
+ou se, no fundo, só estou aqui…<br>
+me expondo… me diminuindo… tentando segurar algo que talvez já tenha ido…
+<br>
+<br>
+Estou com ódio?<br>
+Decepcionado?<br>
+Depressivo?<br>
+Talvez…<br>
+bem provável… mas estou bem, eu acho…
+<br>
+<br>
+Mas minha essência me diz que isso também é viver.
+<br>
+<br>
+É sentir.<br>
+É ter a vida pulsando.<br>
+Porque, no fundo, até a dor prova que algo foi verdadeiro…
+<br>
+<br>
+Eu gosto disso…
+<br>
+<br>
+De ver a onda e querer mergulhar fundo…<br>
+de olhar a areia e imaginar um castelo…<br>
+de sentir um perfume e lembrar de alguém…<br>
+de visitar um lugar e imaginar o quão incrível seria estar ali com você…
+<br>
+<br>
+Gosto de enxergar a vida que Deus construiu…<br>
+família…<br>
+histórias…<br>
+tristezas que ensinam…<br>
+felicidades que marcam…<br>
+conquistas que orgulham…<br>
+perdas que transformam…
+<br>
+<br>
+Estou me enganando?<br>
+Eu não sei…
+<br>
+<br>
+Criando alguma desculpa pra me confortar?<br>
+Provável que seja…
+<br>
+<br>
+Dói pensar que, em tantas noites, eu queria dizer o quanto te amava… e o quão difícil era dizer um “eu te amo”… o quanto você era a mulher da minha vida… o que um dia foi uma das minhas preces se realizando diante dos meus olhos…
+<br>
+<br>
+Você sempre elogiava algo em mim…<br>
+e hoje eu nem recebo sequer um bom dia de alguém que amo…
+<br>
+<br>
+E assim se foram os últimos dias…<br>
+beijos…<br>
+olhares…<br>
+risadas…<br>
+imaginações futuras…
+<br>
+<br>
+Queria te agradecer por tudo… e queria viver tudo de novo… e de novo…
+<br>
+<br>
+Talvez seja isso…<br>
+não sobre evitar sentir, mas sobre ter coragem de viver tudo o que vier…
+<br>
+<br>
+Talvez amar também seja isso…<br>
+não desistir do sentimento, mesmo quando o tempo pede espaço…
+<br>
+<br>
+E no fim…<br>
+entre tudo que senti, pensei e escrevi…<br>
+só uma coisa continua certa.<br>
+Foi real pra mim…
+<br>
+<br>
+E, independente do que o tempo leve, mude ou apague… o que a gente viveu<br>
+ninguém tira, muito menos se apaga.
+<br>
+<br>
+Foi sincero.<br>
+Porque me mudou.<br>
+Porque, de alguma forma, você ainda vive em mim…
+<br>
+<br>
+Nos sonhos…<br>
+imaginações…
+<br>
+<br>
+E se um dia nossos caminhos se cruzarem de novo…
+<br>
+<br>
+Espero que seja com leveza… e com tudo aquilo que, um dia, a gente quase foi…
+<br>
+<br>
+Na maré de emoções, escrevo com saudade… e de coração apertado…
+<br>
+<br>
+Para Sophia ❤️‍🩹
+</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function abrirEnvelope() {
+        const envelope = document.querySelector('.envelope');
+        envelope.classList.toggle('aberto');
+    }
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
